@@ -20311,7 +20311,7 @@ const Th = [
     const neutralText=neutral.kind==='all'?'Toda la sección es neutra.':neutral.kind==='none'?'No existe línea neutra.':neutral.kind==='outside'?'La línea neutra queda fuera de la sección.':neutral.kind==='point'?'La línea neutra es tangente a una esquina.':'La línea neutra interseca la sección.';
     const coeff=(v,u)=>q(v,u);
     const neutralEq=[coeff(sn,'MPa'),row(op('+'),mul(coeff((a.My??0)/sec.Iy/1000,'MPa/m'),Z)),row(op('+'),mul(coeff(-a.M/sec.Iz/1000,'MPa/m'),Y)),row(op('='),qty(0,'MPa'))];
-    const matrix=(entries)=>row(op('['),`<mtable columnspacing="0.75em" rowspacing="0.35em">${entries.map(r=>`<mtr>${r.map(x=>`<mtd>${x}</mtd>`).join('')}</mtr>`).join('')}</mtable>`,op(']'));
+    const matrix=(entries)=>`<mrow><mo fence="true" stretchy="true" symmetric="true">[</mo><mtable columnalign="center center center" columnspacing="1.1em" rowspacing="0.55em">${entries.map(r=>`<mtr>${r.map(x=>`<mtd>${x}</mtd>`).join('')}</mtr>`).join('')}</mtable><mo fence="true" stretchy="true" symmetric="true">]</mo></mrow>`;
     const symbolicMatrix=matrix([[SX,TY,TZ],[TY,mn(0),mn(0)],[TZ,mn(0),mn(0)]]);
     const numericMatrix=matrix([[num(sigma),num(ty),num(tz)],[num(ty),mn(0),mn(0)],[num(tz),mn(0),mn(0)]]);
     const torsionFn=(sym)=>row(sym,par(row(b,op(','),h,op(','),Y,op(','),Z,op(','),T)));
@@ -20362,7 +20362,7 @@ const Th = [
           calc('Componente total en y',eq(TY,plus(VY,TYT)),plus(stress(vy),stress(torsion.ty)),shearMPa(ty),totalZero(ty,vy,torsion.ty)),
           calc('Componente total en z',eq(TZ,plus(VZ,TZT)),plus(stress(vz),stress(torsion.tz)),shearMPa(tz),totalZero(tz,vz,torsion.tz)),
           calc('Módulo del cortante resultante',eq(TR,root(plus(pow(TY,2),pow(TZ,2)))),root(plus(pow(stress(ty),2),pow(stress(tz),2))),shearMPa(tau),tau===0?'Las dos componentes cortantes totales son nulas.':null),
-          i.jsxs('div',{className:'rea58-calculation',children:[i.jsx('h5',{children:'Tensor de tensiones'}),i.jsxs('div',{className:'rea58-equation rea58-matrix',children:[math(eq(mi('σ'),symbolicMatrix)),math(row(op('≈'),numericMatrix,txt(' MPa')),'rea58-answer')]}),note('Hipótesis de viga: σᵧ = σ𝓏 = τᵧ𝓏 = 0.')]})
+          i.jsxs('div',{className:'rea58-calculation rea-tensor-academico',children:[i.jsx('h5',{children:'Tensor de tensiones'}),i.jsxs('div',{className:'rea-tensor-desarrollo',children:[i.jsx('div',{className:'rea-tensor-linea rea-tensor-simbolica',children:math(eq(mi('σ'),symbolicMatrix))}),i.jsx('div',{className:'rea-tensor-linea rea-tensor-numerica',children:math(row(op('≈'),numericMatrix,`<mspace width="0.55em"/>`,txt('MPa')),'rea58-answer')})]}),note('Hipótesis de viga: σᵧ = σ𝓏 = τᵧ𝓏 = 0.')]})
         ]),
         step(6,'Círculo de Mohr y tensiones principales · '+mohr.plane,[
           note(mode==='3d'?'El plano x–u contiene el cortante resultante; u sigue su dirección. Si τᵣ = 0, el plano es arbitrario.':'Se emplea la componente cortante del plano seleccionado. Las tensiones principales del plano pueden diferir de las tridimensionales.'),
@@ -22047,5 +22047,19 @@ Mh.createRoot(document.getElementById("root")).render(
       if(original) original.click();
     });
   });
-})();</script></body>
+})();</script>
+<style id="rea-v96-tensor-academico">
+/* Tensor in the calculation memory: textbook-style, aligned, no individual card. */
+.rea58 .rea-tensor-academico {margin-top:7px;margin-bottom:10px}
+.rea58 .rea-tensor-desarrollo {display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:5px 0 4px 8px;max-width:100%}
+.rea58 .rea-tensor-linea {display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 4px 5px 0;scrollbar-width:thin}
+.rea58 .rea-tensor-linea .rea58-math {display:block;overflow:visible;max-width:none;width:max-content;padding:0;font-size:17px;font-weight:400;color:#142B44}
+.rea58 .rea-tensor-linea .rea58-math math {white-space:nowrap;font-size:1em}
+.rea58 .rea-tensor-linea .rea58-answer {font-size:16px;font-weight:500;color:#003272}
+.rea58 .rea-tensor-linea .rea58-answer math {font-weight:500}
+.rea58 .rea-tensor-linea mtable {font-variant-numeric:tabular-nums}
+@container(max-width:650px){.rea58 .rea-tensor-desarrollo{margin-left:0;gap:6px}.rea58 .rea-tensor-linea .rea58-math{font-size:15px}.rea58 .rea-tensor-linea .rea58-answer{font-size:14px}}
+@media print{.rea58 .rea-tensor-linea{overflow:visible;break-inside:avoid}}
+</style>
+</body>
 </html>
